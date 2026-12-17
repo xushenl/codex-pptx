@@ -1,4 +1,4 @@
-"""单工作空间项目管理。命令入口见 docs/项目接口.md。"""
+"""单工作空间项目管理。命令入口见 references/项目接口.md。"""
 import argparse
 import sys
 import hashlib
@@ -92,6 +92,9 @@ def checkpoint(workspace, message, tag=None):
     key = tag or uuid.uuid4().hex
     manifest = history / "索引" / (key + ".json")
     require(not manifest.exists(), "已有该版本")
+    if tag:
+        # 轻量仓库也保留版本记录，以便从标签定位本地素材快照。
+        write(root / "版本记录" / (tag + ".json"), {"version": tag, "message": message})
     objects = history / "对象"
     objects.mkdir(parents=True, exist_ok=True)
     index = {}

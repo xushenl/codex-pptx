@@ -38,7 +38,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert len(report['compared']) == 3 and report['renderer']
     job.review(out,out.parent/'质量检查报告.md')
     job.publish(True)
-    assert git(root,'tag') == 'V1.0'
+    assert git(root,'tag').splitlines() == ['V0.1','V1.0']
     assert not job.audit()
     assert not any(x.endswith('.png') for x in git(root,'ls-files').splitlines())
     print('PASS', report['renderer'])

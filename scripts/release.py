@@ -61,6 +61,8 @@ class Release:
         if any(not p.is_relative_to(self.base) or p.suffix.lower() != '.md' or
                not p.read_text('utf-8-sig').strip() for p in files[1:]):
             raise ValueError('报告和讲稿必须是过程目录内非空 Markdown')
+        if len(files) == 3 and files[1] == files[2]:
+            raise ValueError('报告与讲稿不能是同一文件')
         qa = files[1].with_name('文件结构检查.json')
         result = json.loads(qa.read_text('utf-8-sig'))
         if (not result.get('ok') or not result.get('renderer') or
@@ -73,6 +75,12 @@ class Release:
                                         for k in self.audit()}
         self.state['known_changes'] = self.audit()
         write_json(self.log, self.state)
+        tag = files[0].parent.name
+        if re.fullmatch(r'V0\.\d+',tag):
+            manifest = self.base/'10-运行记录'/'历史'/'索引'/(tag+'.json')
+            if not manifest.exists():
+                subprocess.run([sys.executable, str(Path(__file__).with_name('project.py')), 'checkpoint',
+                                str(self.root), f'docs: 审核预览{tag}', '--tag', tag],check=True)
 
     def publish(self, confirmed=False, major=False):
         if not confirmed or not self.state.get('review'):

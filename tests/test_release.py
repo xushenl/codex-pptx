@@ -13,7 +13,7 @@ class Delivery(unittest.TestCase):
             root = Path(tmp)
             base = root/'.codex-pptx'
             base.mkdir()
-            (base/'项目配置.json').write_text(json.dumps({'name':'汇报'}))
+            (base/'项目配置.json').write_text(json.dumps({'name':'汇报','git':'off'}))
             job = Release(root)
             deck = job.preview()
             ppt = Presentation()
