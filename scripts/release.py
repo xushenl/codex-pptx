@@ -61,9 +61,16 @@ class Release:
         if any(not p.is_relative_to(self.base) or p.suffix.lower() != '.md' or
                not p.read_text('utf-8-sig').strip() for p in files[1:]):
             raise ValueError('报告和讲稿必须是过程目录内非空 Markdown')
+        qa = files[1].with_name('文件结构检查.json')
+        result = json.loads(qa.read_text('utf-8-sig'))
+        if (not result.get('ok') or not result.get('renderer') or
+                result.get('sha256') != digest(files[0])):
+            raise ValueError('预览缺少匹配的实际渲染及通过的文件检查')
         for p in files:
             self.track(p)
         self.state['review'] = [p.relative_to(self.root).as_posix() for p in files]
+        self.state['review_changes'] = {k: digest(self.root/k) if (self.root/k).is_file() else None
+                                        for k in self.audit()}
         self.state['known_changes'] = self.audit()
         write_json(self.log, self.state)
 
@@ -72,7 +79,9 @@ class Release:
             raise ValueError('需登记已检查预览并获得用户明确的定稿确认')
         keys = self.state['review']
         changed = self.audit()
-        if set(changed).intersection(keys) or changed != self.state['known_changes']:
+        if (set(changed).intersection(keys) or changed != self.state['known_changes'] or
+                any((digest(self.root/k) if (self.root/k).is_file() else None) != sha
+                    for k,sha in self.state['review_changes'].items())):
             raise ValueError(f'发现外部变动，需重新审核 {changed}')
         pattern = re.compile(re.escape(self.name)+r'(?:_讲稿)?_V(\d+)\.(\d+)\.(?:pptx|md)', re.I)
         versions = [tuple(map(int, m.groups())) for p in [*self.root.iterdir(), *map(Path,self.state['files'])]
