@@ -1,0 +1,66 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "language": {
+      "enum": [
+        "auto",
+        "zh-CN",
+        "en"
+      ]
+    },
+    "default_mode": {
+      "enum": [
+        "native",
+        "template",
+        "image"
+      ]
+    },
+    "guidance": {
+      "enum": [
+        "standard",
+        "deep",
+        "auto"
+      ]
+    },
+    "batch_size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "git_mode": {
+      "enum": [
+        "light",
+        "full",
+        "off"
+      ]
+    },
+    "slide_ratio": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*:[1-9][0-9]*$"
+    },
+    "renderer": {
+      "enum": [
+        "auto",
+        "powerpoint",
+        "wps",
+        "libreoffice"
+      ]
+    },
+    "image_provider": {
+      "enum": [
+        "host",
+        "external"
+      ]
+    },
+    "max_retries": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "preserve_history": {
+      "const": true
+    }
+  }
+}
+

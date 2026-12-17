@@ -1,0 +1,58 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "task_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "type": {
+        "enum": [
+          "mockup",
+          "asset",
+          "slide"
+        ]
+      },
+      "prompt": {
+        "type": "string",
+        "minLength": 1
+      },
+      "references": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "transparent_background": {
+        "type": "boolean"
+      },
+      "output": {
+        "type": "string",
+        "minLength": 1
+      },
+      "min_width": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 16384
+      },
+      "min_height": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 16384
+      }
+    },
+    "required": [
+      "task_id",
+      "type",
+      "prompt",
+      "references",
+      "transparent_background",
+      "output",
+      "min_width",
+      "min_height"
+    ]
+  }
+}
