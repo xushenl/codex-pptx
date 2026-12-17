@@ -1,21 +1,53 @@
 # Codex PPTX
 
-面向 Windows 的引导式演示文稿制作 Skill。默认原生重构，主模板触发模板精绘，整图直出可单页指定。前两种模式保留可编辑的普通文字和独立图片。
+从想法到可编辑的 PPT，一步步完成。
 
-## 安装
+简体中文 · [English](README.en.md) · [使用手册](docs/使用手册.md) · [安装与诊断](docs/安装.md)
 
-PowerShell 7.2+、Python 3.12+、Git，实渲建议安装 WPS 演示或 PowerPoint。
+Codex PPTX 是面向 Codex 的演示文稿制作 Skill。它可以整理原始资料和大纲，复用模板，通过 ImageGen 设计页面并拆解素材，再组装为带原生文字的 PPTX。
 
-```powershell
-python -m pip install -r requirements.txt
-python -B scripts/check_env.py
-.\install.ps1 -Mode Copy
+| 模式 | 适用场景 | 交付结构 |
+| --- | --- | --- |
+| 原生重构 | 有内容，需新建视觉风格 | 自建模板、独立图片、原生文字 |
+| 模板精绘 | 已有组织模板 | 复用模板版式与固定元素、独立图片、原生文字 |
+| 整图直出 | 适合整页海报式设计 | 一张效果图铺满页面 |
+
+```mermaid
+flowchart LR
+  A[原始资料] --> B[大纲与样页]
+  B --> C[逐页效果图]
+  C --> D[透明素材与文字]
+  D --> E[组装并渲染]
+  C -->|整图直出| E
+  E --> F[确认后定稿]
 ```
 
-开发时可改用 Link，见 [安装说明](docs/安装.md)。本技能不依赖 codex-ppt。真实生图由 Codex 会话调用 ImageGen，不能仅运行 Python 完成。
+## 快速开始
 
-## 使用
+需 Python 3.12+，Windows 建议使用 PowerShell 7.2+。默认创建独立虚拟环境。按需要配置 WPS、PowerPoint 或 LibreOffice 进行实渲。
 
-在单独的工作目录中调用「$codex-pptx 根据附件整理一份 10 分钟的领导汇报，先看大纲」。默认只在 .codex-pptx 写过程文件，确定定稿后才发布到工作目录。
+```powershell
+.\install.ps1 -Mode Copy -Yes
+```
 
-[使用手册](docs/使用手册.md) · [需求](docs/需求规格说明.md) · [总体设计](docs/总体设计.md) · [技术方案](docs/技术实现方案.md) · [验收与测试](docs/验收标准.md)
+```sh
+sh install.sh --mode copy --yes
+```
+
+在新的工作目录中打开 Codex，放入要处理的资料，使用如下请求。
+
+```text
+$codex-pptx 根据附件制作 12 页项目汇报，沿用现有模板。
+先整理资料和拟定大纲，最终需要简要备注及独立逐字讲稿。
+```
+
+每个工作目录对应一份演示文稿。过程文件及预览存入 `.codex-pptx`。最终版本经明确确认后交付。宿主缺少 ImageGen 时，可导出提示词和素材清单，生成后回填。
+
+Windows 已验证 WPS 实渲。macOS、Linux 及 LibreOffice 的验证状态见测试与发布记录。
+
+## 文档与许可
+
+- [使用与续作](docs/使用手册.md)
+- [拷贝、链接、诊断与更新](docs/安装.md)
+- [用户设置及素材回填](references/19-用户设置与图片回填.md)
+- [贡献](CONTRIBUTING.md) · [隐私](PRIVACY.md) · [MIT](LICENSE) · [示例及品牌授权](ASSET-LICENSES.md)
