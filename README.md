@@ -1,3 +1,5 @@
+<img src="docs/assets/logo.png" width="112" alt="Codex PPTX logo">
+
 # Codex PPTX
 
 从想法到可编辑的 PPT，一步步完成。

@@ -1,3 +1,5 @@
+<img src="docs/assets/logo.png" width="112" alt="Codex PPTX logo">
+
 # Codex PPTX
 
 From ideas to editable presentations, step by step.
