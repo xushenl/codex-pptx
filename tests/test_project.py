@@ -20,7 +20,9 @@ class ProjectTests(unittest.TestCase):
 
     def test_order(self):
         self.call("init", "汇报", "--git", "off")
+        self.assertIn("汇报", (self.root/"PPT大纲.md").read_text("utf8"))
         self.call("add", "同名")
+        self.assertTrue((self.root/p.PAGES/"P001-同名/生成提示词.md").exists())
         self.call("add", "同名", "--at", "1")
         path = self.root / p.PAGES / "P001-同名" / "页面配置.json"
         p.write(path, {"path": "P001-同名/素材/a.png"})

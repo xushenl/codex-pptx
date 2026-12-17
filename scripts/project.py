@@ -20,6 +20,19 @@ DIRS = ["01-原始资料", "02-模板分析", "03-视觉设计", "04-公共素�
         "06-制作脚本", "07-预览版本", "08-质量检查", "10-运行记录"]
 
 
+def seed(folder, names, **fields):
+    """首次创建时带入模板，恢复和重排不覆盖已填写内容。"""
+    for name in names:
+        dest = folder / (name + ".md")
+        if dest.exists():
+            continue
+        source = Path(__file__).resolve().parents[1] / "assets/templates" / dest.name
+        content = source.read_text("utf-8-sig")
+        for key, val in fields.items():
+            content = content.replace("{{" + key + "}}", val)
+        write(dest, content)
+
+
 def write(path, value):
     """在同目录原子替换，避免中断留下半份配置。"""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -182,6 +195,8 @@ def reorder(root, pages, removed):
     for page in pages:
         if page.pop("new", False):
             (base / page["dir"] / "素材").mkdir(parents=True)
+            seed(base / page["dir"], ["页面设计", "生成提示词"], 页面ID=page["id"],
+                 页面标题=page["title"], 页码=page["dir"][:4])
 
 
 def validate_name(name):
@@ -271,6 +286,7 @@ def main(argv=None):
         for folder in DIRS:
             (root / folder).mkdir()
         setup(root, cfg["git"])
+        seed(root, ["制作需求", "PPT大纲", "视觉设计规范"], 项目名=a.name, 确认状态="未确认")
         cfg["initialized"] = True
         progress(root, cfg)
         checkpoint(ws, "init: 初始化制作项目")
