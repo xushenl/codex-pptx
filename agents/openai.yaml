@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex PPTX"
+  short_description: "从原始资料和模板出发，逐页设计、生成透明素材并审核交付演示文稿"
+  default_prompt: "用 $codex-pptx 整理我的汇报材料，先确认制作模式与大纲。"
