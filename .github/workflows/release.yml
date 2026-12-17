@@ -1,0 +1,54 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      examples-run:
+        description: Workflow run ID containing the reviewed release-examples artifact
+        type: string
+        required: false
+permissions:
+  contents: read
+jobs:
+  test:
+    uses: ./.github/workflows/tests.yml
+  package:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ github.ref_name }}
+      EXAMPLES_RUN: ${{ inputs.examples-run }}
+    steps:
+      - name: Require a release tag
+        run: test "$GITHUB_REF_TYPE" = tag
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and smoke-test packages
+        shell: bash
+        run: |
+          args=()
+          if [[ -n "$EXAMPLES_RUN" ]]; then
+            [[ "$EXAMPLES_RUN" =~ ^[0-9]+$ ]]
+            gh run download "$EXAMPLES_RUN" --name release-examples --dir release-examples
+            args+=(--examples release-examples)
+          elif [[ -d examples/release ]]; then
+            args+=(--examples examples/release)
+          fi
+          python tools/build_release.py --version "$VERSION" --output dist "${args[@]}"
+          (cd dist && sha256sum --check SHA256SUMS.txt)
+          python -m zipfile -e "dist/codex-pptx-$VERSION.zip" extracted
+          python tools/check_installer.py "extracted/codex-pptx-$VERSION"
+      - name: Publish verified archives
+        shell: bash
+        run: |
+          flags=()
+          if [[ "$VERSION" == *-* ]]; then flags+=(--prerelease); fi
+          gh release create "$VERSION" dist/* --verify-tag --generate-notes "${flags[@]}"
+

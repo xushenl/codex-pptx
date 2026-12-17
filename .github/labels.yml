@@ -1,0 +1,18 @@
+- name: bug
+  color: d73a4a
+- name: enhancement
+  color: a2eeef
+- name: documentation
+  color: 0075ca
+- name: installation
+  color: 0e8a16
+- name: imagegen
+  color: 7057ff
+- name: template
+  color: c5def5
+- name: rendering
+  color: fbca04
+- name: good first issue
+  color: 7057ff
+- name: help wanted
+  color: 008672
