@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "required": [
+    "name",
+    "git"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "git": {
+      "enum": [
+        "light",
+        "full",
+        "off"
+      ]
+    }
+  }
+}
