@@ -63,6 +63,8 @@ class PackagingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "稳定版"):
             build(self.source, self.output, "v1.0.0")
         build(self.source, self.output, "v1.0.0-rc.1")
+        with ZipFile(self.output / "codex-pptx-v1.0.0-rc.1.zip") as archive:
+            self.assertEqual(archive.read("codex-pptx-v1.0.0-rc.1/VERSION"), b"v1.0.0-rc.1\n")
         self.assertEqual(len(list(self.output.glob("*.zip"))), 2)
         with self.assertRaisesRegex(ValueError, "必须为空"):
             build(self.source, self.output, "v1.0.0-rc.1")

@@ -38,7 +38,7 @@ def files(root, entries):
                 yield file, relative
 
 
-def make_zip(destination, root, entries, prefix):
+def make_zip(destination, root, entries, prefix, version=None):
     """使用固定时间戳生成 ZIP，并保留 Shell 脚本的可执行权限。"""
     with zipfile.ZipFile(destination, "x", zipfile.ZIP_DEFLATED) as archive:
         for file, relative in files(root, entries):
@@ -46,6 +46,11 @@ def make_zip(destination, root, entries, prefix):
             item.create_system = 3
             item.external_attr = (0o100755 if file.suffix == ".sh" else 0o100644) << 16
             archive.writestr(item, file.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+        if version:
+            item = zipfile.ZipInfo(f"{prefix}/VERSION", (1980, 1, 1, 0, 0, 0))
+            item.create_system = 3
+            item.external_attr = 0o100644 << 16
+            archive.writestr(item, version + "\n")
 
 
 def build(root, output, version, examples=None):
@@ -71,7 +76,8 @@ def build(root, output, version, examples=None):
     if examples is not None:
         packages.append((examples, (*EXAMPLES, "LICENSE", "README.md"), "-examples"))
     for source, entries, suffix in packages:
-        make_zip(output / f"{prefix}{suffix}.zip", source, entries, prefix + suffix)
+        make_zip(output / f"{prefix}{suffix}.zip", source, entries, prefix + suffix,
+                 None if suffix == "-examples" else version)
     with (output / "SHA256SUMS.txt").open("x", encoding="ascii", newline="\n") as manifest:
         for archive in sorted(output.glob("*.zip")):
             with archive.open("rb") as stream:
