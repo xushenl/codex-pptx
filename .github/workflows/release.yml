@@ -27,7 +27,7 @@ jobs:
       - name: Require a release tag
         run: test "$GITHUB_REF_TYPE" = tag
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Build and smoke-test packages
