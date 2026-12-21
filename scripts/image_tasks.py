@@ -65,6 +65,7 @@ def inspect(data, task):
 
 def run(root, manifest, action, task_id=None, source=None):
     """回填只创建新文件，已有结果通过重新校验识别。"""
+    root = root.resolve()
     tasks = load(root, manifest)
     if action == "import":
         task = next((item for item in tasks if item["task_id"] == task_id), None)
