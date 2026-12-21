@@ -1,8 +1,8 @@
 ## ADDED Requirements
 
-### Requirement: 选定 A 方向并完成标识
+### Requirement: 选定 C 方向并完成标识
 
-项目 SHALL 选定 A 方向并完成标识，并记录验收结果。
+项目 SHALL 选定 C 方向并完成标识，并记录验收结果。
 
 #### Scenario: 交付检查
 

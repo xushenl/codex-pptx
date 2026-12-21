@@ -4,7 +4,7 @@
 
 ## Decisions
 
-- 选定 A 方向并完成标识。
+- 选定 C 方向并完成标识。
 - 完成 Banner 和社交分享图。
 
 ## Verification
